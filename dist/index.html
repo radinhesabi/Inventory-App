@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="output.css" />
+    <title>Inventory App By Js&Tailwind</title>
+  </head>
+  <body>
+    <div class="min-h-screen bg-slate-800">
+      <!-- appbar -->
+      <div
+        class="mb-6 flex h-12 items-center justify-center gap-x-4 bg-slate-700"
+      >
+        <h1 class="text-sm font-bold text-slate-300 md:text-xl">
+          Inventory App using tailwind & Js
+        </h1>
+        <span
+          class="flex h-7 w-7 items-center justify-center rounded-full border-2 border-slate-300 bg-slate-500 font-bold text-slate-300"
+          >7</span
+        >
+      </div>
+      <!-- app content -->
+      <div class="container mx-auto max-w-screen-sm p-4">
+        <!-- category form -->
+        <section>
+          <div class="mb-6 hidden" id="category-wrapper">
+            <h2 class="mb-2 text-xl font-bold text-slate-300">
+              Add New category
+            </h2>
+            <form class="flex flex-col gap-y-4 rounded-xl bg-slate-700 p-4">
+              <div>
+                <label for="category-title" class="mb-1 block text-slate-400"
+                  >title</label
+                >
+                <input
+                  type="text"
+                  name="category-title"
+                  id="category-title"
+                  class="w-full rounded-xl border border-slate-500 bg-transparent text-slate-400 md:w-auto"
+                />
+              </div>
+              <div>
+                <label
+                  for="category-description"
+                  class="mb-1 block text-slate-400"
+                  >description</label
+                >
+                <textarea
+                  class="w-full rounded-xl border border-slate-500 bg-transparent text-slate-400"
+                  type=" text"
+                  name="category-description"
+                  id="category-description"
+                ></textarea>
+              </div>
+              <div class="manage gap-x-4">
+                <button
+                  class="flex-1 rounded-xl border border-slate-400 py-2 text-slate-400"
+                  id="cancel-add-category"
+                >
+                  Cancel
+                </button>
+                <button
+                  id="add-new-category"
+                  class="flex-1 rounded-xl bg-slate-500 py-2 text-slate-200"
+                >
+                  Add Category
+                </button>
+              </div>
+            </form>
+          </div>
+          <button
+            id="toggle-add-category"
+            class="mb-4 cursor-pointer text-lg font-medium text-slate-600"
+          >
+            Add new Category?
+          </button>
+        </section>
+        <!-- product form -->
+        <div class="mb-6">
+          <h2 class="mb-2 text-xl font-bold text-slate-300">Add New Product</h2>
+          <form class="flex flex-col gap-y-4 rounded-xl bg-slate-700 p-4">
+            <div>
+              <label for="product-title" class="mb-1 block text-slate-400"
+                >title</label
+              >
+              <input
+                type="text"
+                name="product-title"
+                id="product-title"
+                class="w-full rounded-xl border border-slate-500 bg-transparent text-slate-400 md:w-auto"
+              />
+            </div>
+            <div>
+              <label for="product-quantity" class="mb-1 block text-slate-400"
+                >quantity</label
+              >
+              <input
+                class="w-full rounded-xl border border-slate-500 bg-transparent text-slate-400 md:w-auto"
+                type="number"
+                name="product-quantity"
+                id="product-quantity"
+              />
+            </div>
+            <div>
+              <label for="product-category" class="mb-1 block text-slate-400"
+                >category</label
+              >
+              <select
+                name="product-category"
+                id="product-category"
+                class="w-full rounded-xl bg-transparent text-slate-400"
+              >
+                <!-- <option value=""></option> -->
+              </select>
+            </div>
+            <div class="manage gap-x-4">
+              <button
+                id="add-new-product"
+                class="flex-1 cursor-pointer rounded-xl bg-slate-500 py-2 text-slate-200"
+              >
+                Add new Product
+              </button>
+            </div>
+          </form>
+        </div>
+        <!-- product-list -->
+        <h2 class="mb-2 text-xl font-bold text-slate-300">Product list</h2>
+        <div class="manage mb-6">
+          <label for="search-input" class="text-lg text-slate-500"
+            >search</label
+          >
+          <input
+            type="text"
+            name="search-input"
+            id="search-input"
+            class="rounded-xl border border-slate-500 bg-transparent text-slate-400"
+          />
+        </div>
+        <div class="manage mb-6">
+          <label for="sort-products" class="text-lg text-slate-500">sort</label>
+          <select
+            name="sort-products"
+            id="sort-products"
+            class="rounded-xl bg-transparent text-slate-400"
+          >
+            <option
+              class="bg-slate-500 text-slate-300"
+              value=""
+              selected
+              disabled
+            >
+              select a category
+            </option>
+            <option class="bg-slate-500 text-slate-300" value="newest">
+              newest
+            </option>
+            <option class="bg-slate-500 text-slate-300" value="oldest">
+              oldest
+            </option>
+          </select>
+        </div>
+        <p
+          class="hidden text-center text-2xl tracking-wider text-red-600"
+          id="noProd-err"
+        >
+          No Products Found!
+        </p>
+        <div id="products-list" class="overflow-x-auto">
+          <!-- <div class="manage">
+            <h2 class="font-[500] text-slate-500">Node.js</h2>
+            <div class="flex items-center gap-2.5">
+              <p class="text-slate-500">اردیبهشت 18,یکشنبه 1401</p>
+              <div class="rounded-2xl border-1 px-3 py-1 text-slate-500">
+                backEnd
+              </div>
+              <div
+                class="flex size-8 items-center justify-center rounded-full border-4 border-slate-300 bg-slate-500 p-4 text-slate-300"
+              >
+                20
+              </div>
+              <button
+                id="delete-product-btn"
+                class="cursor-pointer rounded-2xl border-1 px-3 py-1 text-[#DC2626]"
+              >
+                delete
+              </button>
+            </div>
+          </div> -->
+        </div>
+        <div class="h-20"></div>
+      </div>
+    </div>
+    <script src="../src/js/main.js" type="module"></script>
+  </body>
+</html>
